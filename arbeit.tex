@@ -1,0 +1,377 @@
+\documentclass[a5paper,fontsize=8pt,twoside, german]{scrbook}
+\usepackage[margin=10mm]{geometry}
+\usepackage{lipsum}
+\usepackage{varwidth}
+\usepackage{tikz}
+\usetikzlibrary{shapes,fit,backgrounds}
+\usetikzlibrary{calc}
+%\usepackage{kerkis}
+%\usepackage{xifthen}
+\usepackage{fontenc}
+%\usepackage[latin1]{inputenc}
+\usepackage{babel}
+\usepackage[dvips]{epsfig}
+%\usepackage{a5wide}
+\usepackage{graphics}
+\usepackage{ngerman}
+\usepackage{german}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{epsfig}
+\usepackage{ngerman}
+\usepackage{amsmath}
+\usepackage[margin=10mm]{geometry}
+\usepackage{lipsum}
+\usepackage{varwidth}
+\usepackage{tikz}
+\usetikzlibrary{shapes,fit,backgrounds}
+\usetikzlibrary{calc}
+\usepackage{tikzpeople}
+\usetikzlibrary{shapes.callouts}
+\usepackage[many]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{varwidth}
+\usepackage{environ}
+\usepackage{xparse}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{emoji}
+\usepackage{fontenc}
+
+
+
+
+% Color Definitions
+\usepackage{xcolor}
+\definecolor{backgroundgray}{RGB}{238,238,238}
+\definecolor{linegray}{RGB}{212,212,212}
+\definecolor{circgray}{RGB}{199,199,199}
+\definecolor{circdarkgray}{RGB}{117,117,117}
+\definecolor{arrowgray}{RGB}{107,107,107}
+\definecolor{msggreen}{RGB}{185,224,97}
+\definecolor{androidgray}{RGB}{191,191,191}
+\definecolor{repwiregreen}{RGB}{71,146,53}
+
+
+\definecolor{kikblue}{RGB}{103,142,233}
+\definecolor{kiktimepalegray}{RGB}{158,169,184}
+\definecolor{kiktimedarkgray}{RGB}{122,133,151}
+
+
+
+%\def\Yves #1{
+%  \hphantom{.}\hfill\begin{tikzpicture}
+%    \draw (0,0) node[anchor=north east,rectangle,rounded corners=2,fill=kikblue, scale=0.75,draw=kikblue] {
+%      \hspace{.1in}\begin{minipage}{4in}
+%        \vphantom{.}
+%        \raggedright #1\\
+%        \tiny \color{kikblue}.
+%      \end{minipage}
+%      \hspace{.1in}
+%    };
+%    \fill[kikblue] (-0.01in,-0.06in) -- (0.06in,-0.12in) -- (-0.01in,-0.18in) -- cycle;
+%    \draw[kikblue] (0,-0.06in) -- (0.06in,-0.12in) -- (0in,-0.18in);
+%  \end{tikzpicture}
+% \vspace{.05in}\\
+%}
+
+%\def\Wiet #1{
+%  \begin{tikzpicture}
+%    \draw (0,0) node[anchor=north west,rectangle,rounded corners=2,fill=circgray
+%    , scale=0.75,draw=circgray] {
+%      \hspace{.1in}\begin{minipage}[c]{4in}
+%        \vphantom{.}
+%        \raggedright #1\\
+%        \tiny \color{circgray}.
+%      \end{minipage}
+%      \hspace{.1in}
+%     };
+%    \fill[circgray] (0.01in,-0.06in) -- (-0.06in,-0.12in) -- (0.01in,-0.18in) -- cycle;
+%    \draw[circgray] (0,-0.06in) -- (-0.06in,-0.12in) -- (0in,-0.18in);
+%  \end{tikzpicture}
+%  \vspace{.05in}\\
+%}
+
+\def\time#1#2{
+\begin{center}
+\hspace{-4.5cm}
+  \hphantom{.}\hfil\begin{tikzpicture}
+    \draw (0,0) node[scale=1] {\color{kiktimepalegray}#1 \color{kiktimedarkgray} #2}; %---------------------wenn man ein @ hinter die klammer setzt, bekommt man ein zwischenzeichen
+  \end{tikzpicture}\hfil\\
+\end{center}
+}
+
+%\def\Julian #1{
+%  \begin{tikzpicture}
+%    \draw (0,0) node[anchor=north west,rectangle,rounded corners=2,fill=msggreen
+%    , scale=0.75,draw=msggreen] {
+%      \hspace{.1in}\begin{minipage}[c]{4in}
+%        \vphantom{.}
+%        \raggedright #1\\
+%        \tiny \color{msggreen}.
+%      \end{minipage}
+%      \hspace{.1in}
+%    };
+%    \fill[msggreen] (0.01in,-0.06in) -- (-0.06in,-0.12in) -- (0.01in,-0.18in) -- cycle;
+%    \draw[msggreen] (0,-0.06in) -- (-0.06in,-0.12in) -- (0in,-0.18in);
+%  \end{tikzpicture}
+%  \vspace{.05in}\\
+%}
+
+
+\newlength{\bubblewidth}
+\AtBeginDocument{\setlength{\bubblewidth}{.75\textwidth}}
+\definecolor{bubblegreen}{RGB}{103,184,104}
+\definecolor{bubblegreen2}{RGB}{57,255,90}
+\definecolor{bubblegray}{RGB}{241,240,240}
+
+\newcommand{\bubble}[4]{%
+  \tcbox[
+    colback=#1,
+    colframe=#1,
+    #2,
+  ]{\color{#3}\begin{varwidth}{\bubblewidth}#4\end{varwidth}}%
+}
+
+\ExplSyntaxOn
+\seq_new:N \l__ooker_bubbles_seq
+\tl_new:N \l__ooker_bubbles_first_tl
+\tl_new:N \l__ooker_bubbles_last_tl
+
+\NewEnviron{rightbubbles}
+ {
+  \raggedleft\sffamily
+  \seq_set_split:NnV \l__ooker_bubbles_seq { \par } \BODY
+  \int_compare:nTF { \seq_count:N \l__ooker_bubbles_seq < 2 }
+   {
+    \bubble{kikblue}{rounded~corners}{white}{\BODY}
+   }
+   {
+    \seq_pop_left:NN \l__ooker_bubbles_seq \l__ooker_bubbles_first_tl
+    \seq_pop_right:NN \l__ooker_bubbles_seq \l__ooker_bubbles_last_tl
+    \bubble{kikblue}{sharp~corners=southeast}{white}{\l__ooker_bubbles_first_tl}\par
+    \seq_map_inline:Nn \l__ooker_bubbles_seq
+     {
+      \bubble{kikblue}{sharp~corners=east}{white}{##1}\par
+     }
+    \bubble{kikblue}{sharp~corners=northeast}{white}{\l__ooker_bubbles_last_tl}\par
+   }
+ }
+\NewEnviron{leftbubbles}
+ {
+  \raggedright\sffamily
+  \seq_set_split:NnV \l__ooker_bubbles_seq { \par } \BODY
+  \int_compare:nTF { \seq_count:N \l__ooker_bubbles_seq < 2 }
+   {
+    \bubble{circgray}{rounded~corners}{black}{\BODY}
+   }
+   {
+    \seq_pop_left:NN \l__ooker_bubbles_seq \l__ooker_bubbles_first_tl
+    \seq_pop_right:NN \l__ooker_bubbles_seq \l__ooker_bubbles_last_tl
+    \bubble{circgray}{sharp~corners=southwest}{black}{\l__ooker_bubbles_first_tl}\par
+    \seq_map_inline:Nn \l__ooker_bubbles_seq
+     {
+      \bubble{circgray}{sharp~corners=west}{black}{##1}\par
+     }
+    \bubble{circgray}{sharp~corners=northwest}{black}{\l__ooker_bubbles_last_tl}\par
+   }
+ }
+ \NewEnviron{leftbubblesgreen}
+ {
+  \raggedright\sffamily
+  \seq_set_split:NnV \l__ooker_bubbles_seq { \par } \BODY
+  \int_compare:nTF { \seq_count:N \l__ooker_bubbles_seq < 2 }
+   {
+    \bubble{msggreen}{rounded~corners}{black}{\BODY}
+   }
+   {
+    \seq_pop_left:NN \l__ooker_bubbles_seq \l__ooker_bubbles_first_tl
+    \seq_pop_right:NN \l__ooker_bubbles_seq \l__ooker_bubbles_last_tl
+    \bubble{msggreen}{sharp~corners=southwest}{black}{\l__ooker_bubbles_first_tl}\par
+    \seq_map_inline:Nn \l__ooker_bubbles_seq
+     {
+      \bubble{msggreen}{sharp~corners=west}{black}{##1}\par
+     }
+    \bubble{msggreen}{sharp~corners=northwest}{black}{\l__ooker_bubbles_last_tl}\par
+   }
+ }
+\NewEnviron{rightbubblesgreen}
+ {
+  \raggedleft\sffamily
+  \seq_set_split:NnV \l__ooker_bubbles_seq { \par } \BODY
+  \int_compare:nTF { \seq_count:N \l__ooker_bubbles_seq < 2 }
+   {
+    \bubble{bubblegreen2}{rounded~corners}{white}{\BODY}
+   }
+   {
+    \seq_pop_left:NN \l__ooker_bubbles_seq \l__ooker_bubbles_first_tl
+    \seq_pop_right:NN \l__ooker_bubbles_seq \l__ooker_bubbles_last_tl
+    \bubble{kikblue}{sharp~corners=southeast}{white}{\l__ooker_bubbles_first_tl}\par
+    \seq_map_inline:Nn \l__ooker_bubbles_seq
+     {
+      \bubble{bubblegreen2}{sharp~corners=east}{white}{##1}\par
+     }
+    \bubble{bubblegreen2}{sharp~corners=northeast}{white}{\l__ooker_bubbles_last_tl}\par
+   }
+ }
+
+\ExplSyntaxOff
+
+
+
+
+
+\def\Yves #1{
+\begin{rightbubbles}
+\vphantom{.}
+ \raggedright #1\\
+\end{rightbubbles}
+}
+
+\def\Wiet #1{
+\begin{leftbubbles}
+\vphantom{.}
+ \raggedright #1\\
+\end{leftbubbles}
+}
+
+\def\Julian #1{
+\begin{leftbubblesgreen}
+\vphantom{.}
+ \raggedright #1\\
+\end{leftbubblesgreen}
+}
+
+\def\SMS #1{
+\begin{rightbubblesgreen}
+\vphantom{.}
+ \raggedright #1\\
+\end{rightbubblesgreen}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\small\normalsize
+\begin{document}
+\input{../99_commands/commands.tex}
+%Commands
+\input{../00_titelblatt/titelblatt.tex}
+
+
+
+
+
+
+\textbf{Und sie wissen,\\
+wenn sie etwas brauchen, melden sie sich.}\\
+
+Patricia, Herbst 2018.
+
+
+%\tableofcontents
+
+\chapter{Anfang}
+\input{../011_Anfang/Anfang.tex}
+
+\chapter{Weiter}
+
+\input{../018_Prolog1/Prolog1.tex}
+\input{../018_Prolog1/Prolog2.tex}
+\input{../018_Prolog1/Prolog3.tex}
+\input{../018_Prolog1/Prolog4.tex}
+\chapter{Island}
+\input{../021_Island/Island1.tex}
+\chapter{Hotels}
+\input{../031_Hotels/Hotels.tex}
+
+\chapter{Hospitz}
+\input{../041_Hospitz/Hospitz.tex}
+
+\chapter{Noch 10 Tage}
+\input{../051_10Tage/10Tage.tex}
+
+
+\chapter{Tod}
+\input{../061_Tod/Tod1.tex}
+
+
+
+%\includegraphics [width=3cm]{../Bilder/Hospitz_013.png}}
+%\time{27-11-2018}{09:43 (UTC +1)}
+
+
+
+%\chapter{Tod}
+%\input{../018_Prolog1/Tod1.tex}
+
+
+%\chapter{Message von Julian}
+%\input{../51_Message_von_Julian/Message_von_Julian.tex}
+
+
+
+%\chapter{Bulk}
+%\input{../01_Bulk/Bulk0.tex}
+%\input{../01_Bulk/Bulk1.tex}
+%\input{../01_Bulk/Bulk2.tex}
+%\input{../01_Bulk/Bulk3.tex}
+%\input{../01_Bulk/Bulk4.tex}
+
+
+%\chapter{Prolog 2.0}
+%\input{../02_Prolog2/Prolog2.tex}
+
+%\chapter{Prolog 3.0}
+%\%input{../03_Prolog3/Prolog3.tex}
+
+%\chapter{Laerm}
+%\input{../03_Laerm/Laerm.tex}
+
+
+%\chapter{Suermeli}
+%\input{../012_Suermeli/Suermeli.tex}
+
+%\chapter{Next}
+%\input{../019_Next/Next.tex}
+
+
+%\chapter{Was bleibt}
+%\input{../89_was_bleibt/was_bleibt.tex}
+
+%\chapter{Reuckblick Hirntumorhilfeforum}
+%\input{../60_Rueckblick_Hinrtumorforum/Rueckblick_Hinrtumorforum.tex}
+
+%\chapter{Suermeli}
+%\input{../04_Suermeli/Suermeli.tex}
+
+%\chapter{To Do}
+%\input{../70_To_Do/To_Do.tex}
+
+%\chapter{Formatierungen}
+%\input{../71_Formatierungen/Formatierungen.tex}
+
+%\chapter{Fragmente}
+%\input{../71_Fragmente/Fragmente.tex}
+
+\begin{thebibliography}{99}
+
+\bibitem{suermeli} 
+Aus dem Sonnenstaatland-Wiki:
+Mustafa Selim S\"urmeli (geb. 20. Oktober 1962 vermutlich in Amasya) ist ein deutsch-t\"urkischer Reichsb\"urger und Querulant. Der ehemalige Programmierer lebt in Stade und ist Gr\"under des KRR-\"ahnlichen Konstruktes Deutsches Amt f\"ur Menschenrechte und Erfinder des eigenen Amtes Kommissar f\"ur Mechenrechte. S\"urmeli behauptet, er w\"are Professor an der Akademie f\"ur Menschenrechte,  ebenfalls ein nicht existierendes Fantasieprodukt. Religi\"ose Texte ver\"offentlicht er unter dem Pseudonym Mustafa-Selim von Amasya. S\"urmeli finanziert sich durch Spenden seiner Gefolgschaft, den Verkauf von wertlosen Fantasiedokumenten sowie durch betr\"ugerische/kostenpflichtigen Veranstaltungen.
+
+Am 24. November 2007 verlieh sich S\"urmeli selbst den ICHR Friedenspreis f\"ur Menschenrechte 2007-2008 (human.rights-award 2007-2008 des ICHR) und bezeichnet sich seit dem als \textit{Friedenspreistr\"ager.}
+
+Anh\"anger von Selim S\"urmeli waren 2016 bei der Zwangsr\"aumung des Anwesens von Adrian Ursache anwesend, wobei dieser an einer Schiesserei mit Beamten der Polizei beteiligt war. Im Anschluss rechtfertigten S\"urmelis Anh\"anger diese Gewalttat und unterst\"utzten Ursache und dessen Familie u.a. durch Spendenaufrufe.
+
+Auf einer seiner Internetseiten fahndete S\"urmeli mit Steckbrief und Kopfgeld nach Beamten.
+
+Im Reichsb\"urger-Handbuch des \textit{Brandenburgischen Institut f\"ur Gemeinwesenberatung} (Verfassungsschutz Brandenburg) werden seine Konstrukte \textit{Internationalen Centrum f?"ur Menschenrechte/Zentralrat Europ\"aischer B\"urger} der Reichsb\"urgerbewegung zugerechnet. S\"urmeli findet namentlich Erw\"ahnung.
+
+
+
+\end{thebibliography}
+
+\end{document}
